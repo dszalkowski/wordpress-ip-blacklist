@@ -113,7 +113,64 @@
 #Internet Archive
 -A INPUT -s 2620:0:9c0::/48 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 
--A INPUT -s 2001::/32 -j DROP
+#Tor FR
+-A INPUT -s 2001:19f0:6801:dd0::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:1008:431::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:203:1d59::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:203:bb6c::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:20a:900::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:2:2e67::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:2:6011::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:2:8bd1::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:2:98e1:200::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:2:a949::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:2:ade4::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:2:ae0a::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:302:2200::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:303:4945::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:303:5b4b::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:303:703d::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:303:7b6e::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:303:8f52::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:303:9c06::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:303:b689::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:303:d4c8::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:304:200::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:305:2100::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:401:3100::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:403:1830:14::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:403:585a::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:404:200::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:52:400::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:52:900::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:8:9366::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:a:2a61::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:a:41a8::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:a:5c0::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:a:6063::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:41d0:a:f308::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:4b98:dc0:43::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:67c:2608::/48 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:861:5405:fb71::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:1201:512::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:1201:54::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:1210:e4a::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:2ecd:caed::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:30c6:100::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:32d7:10b::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:32d7:154::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:32d7:196::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:32d7:1da::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:32d7:2006::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:32d7:209::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:32d7:417::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:3680:bb01::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:710:51f::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:710:5bcb::/64 -j DROP -m comment --comment "Tor FR"
+-A INPUT -s 2001:bc8:710:f5c::/64 -j DROP -m comment --comment "Tor FR"
+
+
+-A INPUT -s 2001::/32 -j DROP -m comment --comment "Teredo"
 -A INPUT -s 2001:0200::/23 -j DROP
 -A INPUT -s 2001:0c00::/23 -j DROP
 -A INPUT -s 2001:0e00::/23 -j DROP
@@ -137,6 +194,7 @@
 -A INPUT -s 2001:1810::/32 -j DROP
 -A INPUT -s 2001:1960::/32 -j DROP
 -A INPUT -s 2001:1970::/32 -j DROP
+-A INPUT -s 2001:19b0::/32 -j DROP
 -A INPUT -s 2001:19f0::/32 -j DROP
 -A INPUT -s 2001:1a10::/29 -j DROP
 -A INPUT -s 2001:1a40::/29 -j DROP
@@ -219,6 +277,7 @@
 -A INPUT -s 2001:67c:1354::/48 -j DROP
 -A INPUT -s 2001:67c:1680::/48 -j DROP
 -A INPUT -s 2001:67c:198c::/48 -j DROP
+-A INPUT -s 2001:67c:1bcc::/48 -j DROP
 -A INPUT -s 2001:67c:2044::/48 -j DROP
 -A INPUT -s 2001:67c:2070::/48 -j DROP
 #Tor FR+Tetaneutral
@@ -252,6 +311,7 @@
 -A INPUT -s 2001:67c:f14::/48 -j DROP
 #Milkywan
 -A INPUT -s 2001:67c:f44::/48 -j DROP
+-A INPUT -s 2001:690::/29 -j DROP
 -A INPUT -s 2001:6a8::/29 -j DROP
 -A INPUT -s 2001:6c8::/29 -j DROP
 -A INPUT -s 2001:718::/29 -j DROP
@@ -535,6 +595,7 @@
 -A INPUT -s 2a01:cb05:8b02:3e00::/64 -j DROP
 -A INPUT -s 2a01:cb06:801c:29b6::/64 -j DROP
 -A INPUT -s 2a01:cb06:805b:5e00::/64 -j DROP
+-A INPUT -s 2a01:cb06:956:5400::/64 -j DROP
 -A INPUT -s 2a01:cb06:a009:6972::/64 -j DROP
 -A INPUT -s 2a01:cb08:64b:4200::/64 -j DROP
 -A INPUT -s 2a01:cb08:835f:6a00::/64 -j DROP
@@ -611,6 +672,7 @@
 -A INPUT -s 2a02:2168::/29 -j DROP
 -A INPUT -s 2a02:21b0::/29 -j DROP
 -A INPUT -s 2a02:2350::/32 -j DROP
+-A INPUT -s 2a02:2378::/32 -j DROP
 -A INPUT -s 2a02:2410::/32 -j DROP
 -A INPUT -s 2a02:2450::/29 -j DROP
 -A INPUT -s 2a02:2478::/29 -j DROP
@@ -629,6 +691,7 @@
 -A INPUT -s 2a02:29b8::/32 -j DROP
 -A INPUT -s 2a02:2a40::/32 -j DROP
 -A INPUT -s 2a02:2a50::/29 -j DROP
+-A INPUT -s 2a02:2b60::/32 -j DROP
 -A INPUT -s 2a02:2b88::/32 -j DROP
 -A INPUT -s 2a02:2e00::/27 -j DROP
 -A INPUT -s 2a02:2f00::/28 -j DROP
@@ -739,6 +802,7 @@
 -A INPUT -s 2a03:b0c0::/32 -j DROP
 -A INPUT -s 2a03:b780::/32 -j DROP
 -A INPUT -s 2a03:bd80::/29 -j DROP
+-A INPUT -s 2a03:bf80::/32 -j DROP
 -A INPUT -s 2a03:c3c0::/29 -j DROP
 -A INPUT -s 2a03:cfc0::/32 -j DROP
 -A INPUT -s 2a03:d000::/29 -j DROP
@@ -1024,6 +1088,7 @@
 -A INPUT -s 2a0d:f300::/29 -j DROP
 #Rezine/Gitoyen
 -A INPUT -s 2a0e:1300::/29 -j DROP
+-A INPUT -s 2a0e:1a80::/29 -j DROP
 -A INPUT -s 2a0e:1c80::/29 -j DROP
 -A INPUT -s 2a0e:1d40::/29 -j DROP
 -A INPUT -s 2a0e:2cc0::/32 -j DROP
@@ -1060,6 +1125,7 @@
 -A INPUT -s 2a0e:e700::/29 -j DROP
 -A INPUT -s 2a0e:f200::/29 -j DROP
 -A INPUT -s 2a0e:f500::/29 -j DROP
+-A INPUT -s 2a0e:f600::/29 -j DROP
 -A INPUT -s 2a0e:fa00::/29 -j DROP
 -A INPUT -s 2a0e:fd40::/29 -j DROP
 -A INPUT -s 2a0f:1140::/32 -j DROP
@@ -1076,6 +1142,7 @@
 #Gitoyen
 -A INPUT -s 2a0f:6780::/29 -j DROP
 -A INPUT -s 2a0f:7800::/26 -j DROP
+-A INPUT -s 2a0f:7d00::/26 -j DROP
 #Tor RO
 -A INPUT -s 2a0f:85c0::/29 -j DROP
 -A INPUT -s 2a0f:9400::/29 -j DROP
@@ -1092,8 +1159,9 @@
 -A INPUT -s 2a0f:e000::/29 -j DROP
 #Gitoyen
 -A INPUT -s 2a0f:e580::/29 -j DROP
--A INPUT -s 2a0f:e380::/32 -j DROP
--A INPUT -s 2a0f:e840::/32 -j DROP
+-A INPUT -s 2a0f:e380::/29 -j DROP
+-A INPUT -s 2a0f:e6c0::/29 -j DROP
+-A INPUT -s 2a0f:e840::/29 -j DROP
 -A INPUT -s 2a0f:f40::/29 -j DROP
 -A INPUT -s 2a0f:f400::/29 -j DROP
 -A INPUT -s 2a0f:ffc0::/29 -j DROP
@@ -1122,6 +1190,7 @@
 -A INPUT -s 2a10:a000::/29 -j DROP
 #grenode
 -A INPUT -s 2a10:a080::/29 -j DROP
+-A INPUT -s 2a10:a5c0::/29 -j DROP
 -A INPUT -s 2a10:a640::/29 -j DROP
 -A INPUT -s 2a10:a700::/29 -j DROP
 -A INPUT -s 2a10:b5c0::/29 -j DROP
