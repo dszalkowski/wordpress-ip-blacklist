@@ -1,38 +1,3 @@
-*filter
-:INPUT DROP [0:0]
-:FORWARD DROP [0:0]
-:OUTPUT ACCEPT [0:0]
-
-#NEW sans SYN
--A INPUT -p tcp ! --syn -m state --state NEW -j DROP
-#Bloquer les paquets qui contiennent simultanément ACK+RST+SYN+FIN
--A INPUT -p tcp --tcp-flags ALL ACK,RST,SYN,FIN -j DROP
-# Les paquets TCP ne peuvent pas comprendre SYN et FIN
--A INPUT -p tcp --tcp-flags SYN,FIN SYN,FIN -j DROP
-#Il s'agit de paquets mal formés
--A INPUT -p tcp --tcp-flags SYN,RST SYN,RST -j DROP
-#Incoming fragments
--A INPUT -f -j DROP
-#NULL Scan Packets
--A INPUT -p tcp --tcp-flags ALL NONE -j DROP
-#XMAS Scan Packets
--A INPUT -p tcp --tcp-flags ALL ALL -j DROP
-#FIN scan Packets 
--A INPUT -p tcp --tcp-flags ALL FIN -j DROP
-#Invalid Packets /Paquets atypiques
-#-A INPUT -m conntrack --cstate INVALID -j DROP
--A INPUT -m state --state INVALID -j DROP
--A OUTPUT -m state --state INVALID -j DROP
--A FORWARD -m state --state INVALID -j DROP
-
-#AIOSEO
-#-A INPUT -s 104.236.26.134 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
-#-A INPUT -s 159.89.243.35 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
-
--A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
-#DNS
-
-
 #Un belge autorisé
 -A INPUT -s 109.136.84.138 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 
@@ -77,12 +42,15 @@
 -A INPUT -s 199.101.160.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 185.63.144.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 185.154.80.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 144.2.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 144.2.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 108.174.0.0/20 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 103.114.148.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 103.20.92.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 108.174.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 144.2.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+
+#BluSky
+-A INPUT -s 108.179.136.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 
 #FacebookExternalHit/WhatsApp
 -A INPUT -s 173.252.64.0/18 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
@@ -123,6 +91,10 @@
 -A INPUT -s 87.250.224.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 95.108.213.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 
+#Goole-Lens
+-A INPUT -s 66.249.64.0/19 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 74.125.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+
 #GoogleBot+FeedBurner+Prefecth Proxy+GoogleZip+Blogspot+Blogger+
 -A INPUT -s 8.34.208.0/20 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 8.35.192.0/20 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
@@ -132,7 +104,7 @@
 #-A INPUT -s 23.236.48.0/20 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 23.251.128.0/19 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 34.0.0.0/15 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 34.2.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 34.2.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 34.3.0.0/23 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 34.3.3.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 34.3.4.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
@@ -140,7 +112,7 @@
 -A INPUT -s 34.3.16.0/20 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 34.3.32.0/19 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 34.3.64.0/18 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 34.4.0.0/15 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 34.4.0.0/15 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 34.8.0.0/13 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 34.16.0.0/12 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 34.32.0.0/11 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
@@ -159,13 +131,38 @@
 #-A INPUT -s 35.240.0.0/13 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 35.252.0.0/14 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 64.15.112.0/20 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 64.233.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 64.233.160.0/19 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 64.233.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 66.249.87.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 66.249.89.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 66.249.90.0/23 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 66.249.92.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+#-A INPUT -s 72.14.199.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 74.125.148.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 74.125.216.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 108.177.2.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 192.178.16.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 192.178.17.0/27 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 209.85.238.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+
+#Proxy Google
+-A INPUT -s 162.120.187.0/29 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 162.120.187.128/29 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 162.120.188.0/29 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 162.120.188.128/29 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 72.14.201.54/31 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 72.14.201.105/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 72.14.201.119/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 72.14.201.124/31 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 193.186.4.54/31 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 193.186.4.105/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 193.186.4.119/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 193.186.4.124/31 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+
 #FeedBurner
 -A INPUT -s 66.102.9.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 66.249.64.0/19 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 70.32.128.0/19 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 72.14.192.0/18 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 72.14.201.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "Proxy Google"
 -A INPUT -s 74.114.24.0/21 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 74.125.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 104.154.0.0/15 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
@@ -185,7 +182,7 @@
 -A INPUT -s 136.22.184.0/23 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 136.22.186.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 136.23.48.0/20 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 136.23.64.0/18 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 136.23.64.0/18 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 136.64.0.0/16 -j DROP
 #-A INPUT -s 136.66.0.0/16 -j DROP
 #-A INPUT -s 136.64.0.0/11 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
@@ -194,20 +191,28 @@
 #-A INPUT -s 136.112.0.0/13 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 136.120.0.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 136.124.0.0/15 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 142.250.0.0/15 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 142.250.0.0/15 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 146.148.0.0/17 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
-#-A INPUT -s 162.120.128.0/17 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 162.120.184.0/21 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "Proxy Google"
 #-A INPUT -s 162.216.148.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 162.222.176.0/21 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 172.110.32.0/21 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 172.217.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 172.217.115.4/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 172.217.116.4/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 172.217.117.4/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 172.217.114.4/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 172.217.118.4/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 172.217.113.4/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 172.217.112.4/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 172.217.119.4/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+#-A INPUT -s 172.217.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 172.253.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 173.194.0.0/16 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 173.255.112.0/20 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 173.255.112.0/20 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 192.104.160.0/23 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 #-A INPUT -s 192.158.28.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 192.178.0.0/15 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
--A INPUT -s 193.186.4.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 193.186.4.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "Proxy Google"
 -A INPUT -s 199.36.154.0/23 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 199.36.156.0/24 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 199.192.112.0/22 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
@@ -351,13 +356,21 @@
 -A INPUT -p tcp -m multiport -m state --state NEW -m tcp --dports 80,443 -s 34.86.177.254/32 -j ACCEPT
 
 #Internet Archive
+#-A INPUT -p tcp -m multiport -m state --state NEW -m tcp --dports 80,443 -s 145.116.0.0/24 -j ACCEPT
+#-A INPUT -p tcp -m multiport -m state --state NEW -m tcp --dports 80,443 -s 204.62.246.0/23 -j ACCEPT
+#-A INPUT -p tcp -m multiport -m state --state NEW -m tcp --dports 80,443 -s 204.62.248.0/23 -j ACCEPT
 -A INPUT -p tcp -m multiport -m state --state NEW -m tcp --dports 80,443 -s 207.241.224.0/20 -j ACCEPT
 -A INPUT -p tcp -m multiport -m state --state NEW -m tcp --dports 80,443 -s 208.70.24.0/21 -j ACCEPT
 
 #Kozmonavt
 -A INPUT -p tcp -m multiport -m state --state NEW -m tcp --dports 80,443 -s 44.233.64.0/18 -j ACCEPT
 
-#Tor FR
+#Ibou
+-A INPUT -p tcp -m multiport -m state --state NEW -m tcp --dports 80,443 -s 167.172.235.32/27 -j ACCEPT
+-A INPUT -p tcp -m multiport -m state --state NEW -m tcp --dports 80,443 -s 188.241.38.0/24 -j ACCEPT
+-A INPUT -p tcp -m multiport -m state --state NEW -m tcp --dports 80,443 -s 217.113.196.0/24 -j ACCEPT
+
+#Tor FR+VPN
 
 -A INPUT  -s 104.238.189.111 -j DROP -m comment --comment "Tor FR"
 -A INPUT  -s 104.249.10.237 -j DROP -m comment --comment "Tor FR"
@@ -559,6 +572,7 @@
 -A INPUT  -s 51.178.183.118 -j DROP -m comment --comment "Tor FR"
 -A INPUT  -s 51.178.45.181 -j DROP -m comment --comment "Tor FR"
 -A INPUT  -s 51.178.55.218 -j DROP -m comment --comment "Tor FR"
+-A INPUT  -s 51.178.71.135 -j DROP -m comment --comment "VPN FR"
 -A INPUT  -s 51.195.166.174 -j DROP -m comment --comment "Tor FR"
 -A INPUT  -s 51.210.103.252 -j DROP -m comment --comment "Tor FR"
 -A INPUT  -s 51.210.148.166 -j DROP -m comment --comment "Tor FR"
@@ -753,6 +767,7 @@
 -A INPUT  -s 95.85.90.130 -j DROP -m comment --comment "Tor FR"
 
 
+
 -A INPUT -m iprange --src-range 103.0.0.0-103.56.255.255 -j DROP
 -A INPUT -m iprange --src-range 103.57.0.0-103.57.156.255 -j DROP
 -A INPUT -m iprange --src-range 103.57.160.0-103.57.255.255 -j DROP
@@ -844,6 +859,9 @@
 -A INPUT -m iprange --src-range 109.236.205.0-109.236.205.255 -j DROP
 -A INPUT -m iprange --src-range 109.236.208.0-109.236.255.255 -j DROP
 -A INPUT -m iprange --src-range 109.237.0.0-109.237.239.255 -j DROP
+-A INPUT -m iprange --src-range 109.239.0.0-109.239.111.255 -j DROP
+-A INPUT -m iprange --src-range 109.239.128.0-109.239.143.255 -j DROP
+-A INPUT -m iprange --src-range 109.239.160.0-109.239.255.255 -j DROP
 -A INPUT -m iprange --src-range 109.240.0.0-109.255.255.255 -j DROP
 -A INPUT -m iprange --src-range 109.62.128.0-109.62.255.255 -j DROP
 -A INPUT -m iprange --src-range 109.69.0.0-109.69.109.255 -j DROP
@@ -863,6 +881,10 @@
 -A INPUT -m iprange --src-range 128.128.0.0-128.203.255.255 -j DROP
 -A INPUT -m iprange --src-range 128.140.0.0-128.140.144.255 -j DROP
 -A INPUT -m iprange --src-range 128.140.152.0-128.140.255.255 -j DROP
+-A INPUT -m iprange --src-range 128.141.0.0-128.200.255.255 -j DROP
+-A INPUT -m iprange --src-range 128.201.0.0-128.201.87.255 -j DROP
+-A INPUT -m iprange --src-range 128.201.92.0-128.201.255.255 -j DROP
+-A INPUT -m iprange --src-range 128.202.0.0-128.203.255.255 -j DROP
 -A INPUT -m iprange --src-range 128.204.0.0-128.204.207.255 -j DROP
 -A INPUT -m iprange --src-range 128.204.216.0-128.204.225.255 -j DROP
 -A INPUT -m iprange --src-range 128.204.240.0-128.204.255.255 -j DROP
@@ -1237,17 +1259,16 @@
 -A INPUT -m iprange --src-range 163.5.7.0-163.5.9.255 -j DROP
 -A INPUT -m iprange --src-range 163.5.12.0-163.5.26.255 -j DROP
 -A INPUT -m iprange --src-range 163.5.28.0-163.5.47.255 -j DROP
--A INPUT -m iprange --src-range 163.5.51.0-163.5.58.255 -j DROP
+-A INPUT -m iprange --src-range 163.5.50.0-163.5.54.255 -j DROP
+-A INPUT -m iprange --src-range 163.5.56.0-163.5.58.255 -j DROP
 -A INPUT -m iprange --src-range 163.5.60.0-163.5.67.255 -j DROP
 -A INPUT -m iprange --src-range 163.5.70.0-163.5.120.255 -j DROP
 -A INPUT -m iprange --src-range 163.5.122.0-163.5.140.255 -j DROP
+-A INPUT -m iprange --src-range 163.5.142.0-163.5.142.255 -j DROP
 -A INPUT -m iprange --src-range 163.5.144.0-163.5.158.255 -j DROP
--A INPUT -m iprange --src-range 163.5.161.0-163.5.178.255 -j DROP
--A INPUT -m iprange --src-range 163.5.180.0-163.5.191.255 -j DROP
--A INPUT -m iprange --src-range 163.5.193.0-163.5.194.255 -j DROP
--A INPUT -m iprange --src-range 163.5.196.0-163.5.209.255 -j DROP
--A INPUT -m iprange --src-range 163.5.214.0-163.5.232.255 -j DROP
--A INPUT -m iprange --src-range 163.5.235.0-163.5.255.255 -j DROP
+-A INPUT -m iprange --src-range 163.5.161.0-163.5.199.255 -j DROP
+-A INPUT -m iprange --src-range 163.5.201.0-163.5.247.255 -j DROP
+-A INPUT -m iprange --src-range 163.5.249.0-163.5.255.255 -j DROP
 -A INPUT -m iprange --src-range 163.6.0.0-163.8.255.255 -j DROP
 -A INPUT -m iprange --src-range 163.10.0.0-163.61.255.255 -j DROP
 -A INPUT -m iprange --src-range 163.116.128.0-163.116.255.255 -j DROP
@@ -1354,9 +1375,10 @@
 -A INPUT -m iprange --src-range 176.227.140.0-176.227.142.255 -j DROP
 -A INPUT -m iprange --src-range 176.227.144.0-176.227.255.255 -j DROP
 -A INPUT -m iprange --src-range 176.228.0.0-176.240.255.255 -j DROP
+-A INPUT -m iprange --src-range 176.240.0.0-176.240.119.255 -j DROP
+-A INPUT -m iprange --src-range 176.240.128.0-176.240.247.255 -j DROP
 -A INPUT -m iprange --src-range 176.241.0.0-176.241.119.255 -j DROP
 -A INPUT -m iprange --src-range 176.242.0.0-176.255.255.255 -j DROP
--A INPUT -m iprange --src-range 176.228.0.0-176.240.255.255 -j DROP
 -A INPUT -m iprange --src-range 178.74.0.0-178.74.31.255 -j DROP
 -A INPUT -m iprange --src-range 178.74.40.0-178.74.255.255 -j DROP
 -A INPUT -m iprange --src-range 178.132.0.0-178.132.15.255 -j DROP
@@ -1447,14 +1469,6 @@
 -A INPUT -m iprange --src-range 185.10.20.0-185.10.95.255 -j DROP
 -A INPUT -m iprange --src-range 185.10.100.0-185.10.175.255 -j DROP
 -A INPUT -m iprange --src-range 185.10.180.0-185.10.251.255 -j DROP
--A INPUT -m iprange --src-range 185.15.0.0-185.15.15.255 -j DROP
--A INPUT -m iprange --src-range 185.15.20.0-185.15.23.255 -j DROP
--A INPUT -m iprange --src-range 185.15.28.0-185.15.47.255 -j DROP
--A INPUT -m iprange --src-range 185.15.56.0-185.15.57.255 -j DROP
--A INPUT -m iprange --src-range 185.15.59.0-185.15.67.255 -j DROP
--A INPUT -m iprange --src-range 185.15.72.0-185.15.127.255 -j DROP
--A INPUT -m iprange --src-range 185.15.132.0-185.15.139.255 -j DROP
--A INPUT -m iprange --src-range 185.15.144.0-185.15.255.255 -j DROP
 -A INPUT -m iprange --src-range 185.100.0.0-185.100.3.255 -j DROP
 -A INPUT -m iprange --src-range 185.100.8.0-185.100.27.255 -j DROP
 -A INPUT -m iprange --src-range 185.100.32.0-185.100.183.255 -j DROP
@@ -1683,6 +1697,14 @@
 -A INPUT -m iprange --src-range 185.149.16.0-185.149.59.255 -j DROP
 -A INPUT -m iprange --src-range 185.149.64.0-185.149.215.255 -j DROP
 -A INPUT -m iprange --src-range 185.149.220.0-185.149.255.255 -j DROP
+-A INPUT -m iprange --src-range 185.15.0.0-185.15.15.255 -j DROP
+-A INPUT -m iprange --src-range 185.15.20.0-185.15.23.255 -j DROP
+-A INPUT -m iprange --src-range 185.15.28.0-185.15.47.255 -j DROP
+-A INPUT -m iprange --src-range 185.15.56.0-185.15.57.255 -j DROP
+-A INPUT -m iprange --src-range 185.15.59.0-185.15.67.255 -j DROP
+-A INPUT -m iprange --src-range 185.15.72.0-185.15.127.255 -j DROP
+-A INPUT -m iprange --src-range 185.15.132.0-185.15.139.255 -j DROP
+-A INPUT -m iprange --src-range 185.15.144.0-185.15.255.255 -j DROP
 -A INPUT -m iprange --src-range 185.150.0.0-185.150.87.255 -j DROP
 -A INPUT -m iprange --src-range 185.150.92.0-185.150.119.255 -j DROP
 -A INPUT -m iprange --src-range 185.150.124.0-185.150.159.255 -j DROP
@@ -1706,6 +1728,11 @@
 -A INPUT -m iprange --src-range 185.153.140.0-185.153.171.255 -j DROP
 -A INPUT -m iprange --src-range 185.153.176.0-185.153.243.255 -j DROP
 -A INPUT -m iprange --src-range 185.153.248.0-185.153.255.255 -j DROP
+-A INPUT -m iprange --src-range 185.154.0.0-185.154.31.255 -j DROP
+-A INPUT -m iprange --src-range 185.154.36.0-185.154.135.255 -j DROP
+-A INPUT -m iprange --src-range 185.154.140.0-185.154.151.255 -j DROP
+-A INPUT -m iprange --src-range 185.154.156.0-185.154.188.255 -j DROP
+-A INPUT -m iprange --src-range 185.154.190.0-185.154.255.255 -j DROP
 -A INPUT -m iprange --src-range 185.155.4.0-185.155.91.255 -j DROP
 -A INPUT -m iprange --src-range 185.155.96.0-185.155.171.255 -j DROP
 -A INPUT -m iprange --src-range 185.155.176.0-185.155.255.255 -j DROP
@@ -2703,7 +2730,6 @@
 -A INPUT -m iprange --src-range 188.93.115.0-188.93.255.255 -j DROP
 -A INPUT -m iprange --src-range 188.94.8.0-188.94.199.255 -j DROP
 -A INPUT -m iprange --src-range 188.94.208.0-188.94.255.255 -j DROP
--A INPUT -m iprange --src-range 192.69.0.0-192.69.247.255 -j DROP
 -A INPUT -m iprange --src-range 192.100.0.0-192.100.17.255 -j DROP
 -A INPUT -m iprange --src-range 192.100.19.0-192.100.65.255 -j DROP
 -A INPUT -m iprange --src-range 192.100.67.0-192.100.255.255 -j DROP
@@ -2724,6 +2750,8 @@
 -A INPUT -m iprange --src-range 192.131.0.0-192.131.171.255 -j DROP
 -A INPUT -m iprange --src-range 192.131.176.0-192.131.199.255 -j DROP
 -A INPUT -m iprange --src-range 192.131.204.0-192.131.253.255 -j DROP
+-A INPUT -m iprange --src-range 192.135.0.0-192.135.174.255 -j DROP
+-A INPUT -m iprange --src-range 192.135.176.0-192.135.255.255 -j DROP
 -A INPUT -m iprange --src-range 192.136.0.0-192.136.29.255 -j DROP
 -A INPUT -m iprange --src-range 192.136.31.0-192.136.255.255 -j DROP
 -A INPUT -m iprange --src-range 192.137.0.0-192.137.158.255 -j DROP
@@ -2787,15 +2815,24 @@
 -A INPUT -m iprange --src-range 192.54.186.0-192.54.187.255 -j DROP
 -A INPUT -m iprange --src-range 192.54.204.0-192.54.204.255 -j DROP
 -A INPUT -m iprange --src-range 192.54.220.0-192.54.255.255 -j DROP
+-A INPUT -m iprange --src-range 192.69.0.0-192.69.247.255 -j DROP
 -A INPUT -m iprange --src-range 192.70.120.0-192.70.120.255 -j DROP
 -A INPUT -m iprange --src-range 192.70.122.0-192.70.126.255 -j DROP
 -A INPUT -m iprange --src-range 192.70.128.0-192.70.255.255 -j DROP
+-A INPUT -m iprange --src-range 192.83.0.0-192.83.159.255 -j DROP
+-A INPUT -m iprange --src-range 192.83.161.0-192.83.255.255 -j DROP
+-A INPUT -m iprange --src-range 192.86.0.0-192.86.166.255 -j DROP
+-A INPUT -m iprange --src-range 192.86.168.0-192.86.255.255 -j DROP
+-A INPUT -m iprange --src-range 192.88.0.0-192.88.182.255 -j DROP
+-A INPUT -m iprange --src-range 192.88.184.0-192.88.255.255 -j DROP
 
 #CEA
 #-A INPUT -m iprange --src-range 192.54.205.0-192.54.209.255 -j DROP
 -A INPUT -m iprange --src-range 192.93.162.0-192.93.165.255 -j DROP
 -A INPUT -m iprange --src-range 192.94.0.0-192.94.174.255 -j DROP
 -A INPUT -m iprange --src-range 192.94.200.0-192.94.255.255 -j DROP
+-A INPUT -m iprange --src-range 192.96.0.0-192.96.135.255 -j DROP
+-A INPUT -m iprange --src-range 192.96.138.0-192.96.255.255 -j DROP
 -A INPUT -m iprange --src-range 193.0.0.0-193.0.158.255 -j DROP
 -A INPUT -m iprange --src-range 193.0.160.0-193.0.255.255 -j DROP
 -A INPUT -m iprange --src-range 193.105.0.0-193.105.17.255 -j DROP
@@ -2872,6 +2909,12 @@
 -A INPUT -m iprange --src-range 193.150.170.0-193.150.255.255 -j DROP
 -A INPUT -m iprange --src-range 193.151.0.0-193.151.83.255 -j DROP
 -A INPUT -m iprange --src-range 193.151.88.0-193.151.255.255 -j DROP
+-A INPUT -m iprange --src-range 193.16.0.0-193.16.158.255 -j DROP
+-A INPUT -m iprange --src-range 193.16.160.0-193.16.185.255 -j DROP
+-A INPUT -m iprange --src-range 193.16.192.0-193.16.212.255 -j DROP
+-A INPUT -m iprange --src-range 193.16.214.0-193.16.220.255 -j DROP
+-A INPUT -m iprange --src-range 193.16.222.0-193.16.235.255 -j DROP
+-A INPUT -m iprange --src-range 193.16.238.0-193.16.255.255 -j DROP
 -A INPUT -m iprange --src-range 193.160.0.0-193.160.129.255 -j DROP
 -A INPUT -m iprange --src-range 193.160.132.0-193.160.255.255 -j DROP
 -A INPUT -m iprange --src-range 193.161.0.0-193.161.253.255 -j DROP
@@ -3241,6 +3284,12 @@
 -A INPUT -m iprange --src-range 194.117.67.0-194.117.191.255 -j DROP
 -A INPUT -m iprange --src-range 194.117.224.0-194.117.243.255 -j DROP
 -A INPUT -m iprange --src-range 194.117.248.0-194.117.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.119.4.0-194.119.7.255 -j DROP
+-A INPUT -m iprange --src-range 194.119.12.0-194.119.12.255 -j DROP
+-A INPUT -m iprange --src-range 194.119.14.0-194.119.14.255 -j DROP
+-A INPUT -m iprange --src-range 194.119.16.0-194.119.17.255 -j DROP
+-A INPUT -m iprange --src-range 194.119.20.0-194.119.20.255 -j DROP
+-A INPUT -m iprange --src-range 194.119.128.0-194.119.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.124.0.0-194.124.63.255 -j DROP
 -A INPUT -m iprange --src-range 194.124.68.0-194.124.191.255 -j DROP
 -A INPUT -m iprange --src-range 194.124.196.0-194.124.255.255 -j DROP
@@ -3266,6 +3315,8 @@
 -A INPUT -m iprange --src-range 194.13.68.0-194.13.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.140.0.0-194.140.224.255 -j DROP
 -A INPUT -m iprange --src-range 194.140.226.0-194.140.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.143.0.0-194.143.131.255 -j DROP
+-A INPUT -m iprange --src-range 194.143.134.0-194.143.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.145.0.0-194.145.52.255 -j DROP
 -A INPUT -m iprange --src-range 194.145.59.0-194.145.111.255 -j DROP
 -A INPUT -m iprange --src-range 194.145.114.0-194.145.143.255 -j DROP
@@ -3296,6 +3347,10 @@
 -A INPUT -m iprange --src-range 194.147.229.0-194.147.229.255 -j DROP
 -A INPUT -m iprange --src-range 194.147.231.0-194.147.247.255 -j DROP
 -A INPUT -m iprange --src-range 194.147.249.0-194.147.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.148.4.0-194.148.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.149.0.0-194.149.159.255 -j DROP
+-A INPUT -m iprange --src-range 194.149.192.0-194.149.236.255 -j DROP
+-A INPUT -m iprange --src-range 194.149.238.0-194.149.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.15.0.0-194.15.52.255 -j DROP
 -A INPUT -m iprange --src-range 194.15.54.0-194.15.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.150.0.0-194.150.91.255 -j DROP
@@ -3318,6 +3373,12 @@
 -A INPUT -m iprange --src-range 194.156.210.0-194.156.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.158.0.0-194.158.95.255 -j DROP
 -A INPUT -m iprange --src-range 194.158.128.0-194.158.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.161.0.0-194.161.38.255 -j DROP
+-A INPUT -m iprange --src-range 194.161.40.0-194.161.63.255 -j DROP
+-A INPUT -m iprange --src-range 194.161.84.0-194.161.84.255 -j DROP
+-A INPUT -m iprange --src-range 194.161.86.0-194.161.93.255 -j DROP
+-A INPUT -m iprange --src-range 194.161.96.0-194.161.100.255 -j DROP
+-A INPUT -m iprange --src-range 194.161.102.0-194.161.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.164.0.0-194.164.3.255 -j DROP
 -A INPUT -m iprange --src-range 194.164.12.0-194.164.229.255 -j DROP
 -A INPUT -m iprange --src-range 194.164.231.0-194.164.255.255 -j DROP
@@ -3341,15 +3402,22 @@
 -A INPUT -m iprange --src-range 194.180.232.0-194.180.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.182.0.0-194.182.111.255 -j DROP
 -A INPUT -m iprange --src-range 194.182.128.0-194.182.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.183.0.0-194.183.115.255 -j DROP
+-A INPUT -m iprange --src-range 194.183.117.0-194.183.117.255 -j DROP
+-A INPUT -m iprange --src-range 194.183.120.0-194.183.191.255 -j DROP
+-A INPUT -m iprange --src-range 194.183.224.0-194.183.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.187.0.0-194.187.167.255 -j DROP
 -A INPUT -m iprange --src-range 194.187.172.0-194.187.191.255 -j DROP
 -A INPUT -m iprange --src-range 194.187.196.0-194.187.223.255 -j DROP
 -A INPUT -m iprange --src-range 194.187.228.0-194.187.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.196.0.0-194.196.1.255 -j DROP
+-A INPUT -m iprange --src-range 194.196.3.0-194.196.12.255 -j DROP
+-A INPUT -m iprange --src-range 194.196.14.0-194.196.103.255 -j DROP
+-A INPUT -m iprange --src-range 194.196.105.0-194.196.205.255 -j DROP
+-A INPUT -m iprange --src-range 194.196.210.0-194.196.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.213.0.0-194.213.29.255 -j DROP
 -A INPUT -m iprange --src-range 194.213.31.0-194.213.123.255 -j DROP
 -A INPUT -m iprange --src-range 194.213.126.0-194.213.255.255 -j DROP
--A INPUT -m iprange --src-range 194.246.0.0-194.246.100.255 -j DROP
--A INPUT -m iprange --src-range 194.246.102.0-194.246.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.24.0.0-194.24.227.255 -j DROP
 -A INPUT -m iprange --src-range 194.24.230.0-194.24.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.242.0.0-194.242.42.255 -j DROP
@@ -3358,15 +3426,30 @@
 -A INPUT -m iprange --src-range 194.242.54.0-194.242.111.255 -j DROP
 -A INPUT -m iprange --src-range 194.242.116.0-194.242.175.255 -j DROP
 -A INPUT -m iprange --src-range 194.242.192.0-194.242.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.246.0.0-194.246.100.255 -j DROP
+-A INPUT -m iprange --src-range 194.246.102.0-194.246.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.247.0.0-194.247.25.255 -j DROP
 -A INPUT -m iprange --src-range 194.247.28.0-194.247.33.255 -j DROP
 -A INPUT -m iprange --src-range 194.247.35.0-194.247.35.255 -j DROP
 -A INPUT -m iprange --src-range 194.247.37.0-194.247.179.255 -j DROP
 -A INPUT -m iprange --src-range 194.247.182.0-194.247.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.253.0.0-194.253.45.255 -j DROP
+-A INPUT -m iprange --src-range 194.253.48.0-194.253.50.255 -j DROP
+-A INPUT -m iprange --src-range 194.253.52.0-194.253.123.255 -j DROP
+-A INPUT -m iprange --src-range 194.253.125.0-194.253.125.255 -j DROP
+-A INPUT -m iprange --src-range 194.253.128.0-194.253.145.255 -j DROP
+-A INPUT -m iprange --src-range 194.253.147.0-194.253.174.255 -j DROP
+-A INPUT -m iprange --src-range 194.253.176.0-194.253.186.255 -j DROP
+-A INPUT -m iprange --src-range 194.253.188.0-194.253.223.255 -j DROP
+-A INPUT -m iprange --src-range 194.253.250.0-194.253.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.26.0.0-194.26.132.255 -j DROP
 -A INPUT -m iprange --src-range 194.26.134.0-194.26.139.255 -j DROP
 -A INPUT -m iprange --src-range 194.26.141.0-194.26.149.255 -j DROP
 -A INPUT -m iprange --src-range 194.26.152.0-194.26.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.29.0.0-194.29.53.255 -j DROP
+-A INPUT -m iprange --src-range 194.29.55.0-194.29.73.255 -j DROP
+-A INPUT -m iprange --src-range 194.29.75.0-194.29.205.255 -j DROP
+-A INPUT -m iprange --src-range 194.29.206.0-194.29.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.30.0.0-194.30.172.255 -j DROP
 -A INPUT -m iprange --src-range 194.30.174.0-194.30.174.255 -j DROP
 -A INPUT -m iprange --src-range 194.31.0.0-194.31.50.255 -j DROP
@@ -3478,6 +3561,11 @@
 -A INPUT -m iprange --src-range 194.87.0.0-194.87.204.255 -j DROP
 -A INPUT -m iprange --src-range 194.87.206.0-194.87.216.255 -j DROP
 -A INPUT -m iprange --src-range 194.87.218.0-194.87.255.255 -j DROP
+-A INPUT -m iprange --src-range 194.88.0.0-194.88.111.255 -j DROP
+-A INPUT -m iprange --src-range 194.88.120.0-194.88.202.255 -j DROP
+-A INPUT -m iprange --src-range 194.88.204.0-194.88.221.255 -j DROP
+-A INPUT -m iprange --src-range 194.88.224.0-194.88.245.255 -j DROP
+-A INPUT -m iprange --src-range 194.88.248.0-194.88.255.255 -j DROP
 -A INPUT -m iprange --src-range 194.9.0.0-194.9.62.255 -j DROP
 -A INPUT -m iprange --src-range 194.9.64.0-194.9.171.255 -j DROP
 -A INPUT -m iprange --src-range 194.9.174.0-194.9.255.255 -j DROP
@@ -3490,6 +3578,9 @@
 -A INPUT -m iprange --src-range 195.0.0.0-195.2.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.3.64.0-195.3.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.4.0.0-195.4.255.255 -j DROP
+-A INPUT -m iprange --src-range 195.49.0.0-195.49.131.255 -j DROP
+-A INPUT -m iprange --src-range 195.49.136.0-195.49.139.255 -j DROP
+-A INPUT -m iprange --src-range 195.49.144.0-195.49.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.5.0.0-195.5.191.255 -j DROP
 -A INPUT -m iprange --src-range 195.7.0.0-195.7.95.255 -j DROP
 -A INPUT -m iprange --src-range 195.7.128.0-195.7.255.255 -j DROP
@@ -3504,6 +3595,10 @@
 -A INPUT -m iprange --src-range 195.13.48.0-195.13.50.255 -j DROP
 -A INPUT -m iprange --src-range 195.13.52.0-195.13.57.255 -j DROP
 -A INPUT -m iprange --src-range 195.13.60.0-195.13.255.255 -j DROP
+-A INPUT -m iprange --src-range 195.134.0.0-195.134.160.255 -j DROP
+-A INPUT -m iprange --src-range 195.134.168.0-195.134.209.255 -j DROP
+-A INPUT -m iprange --src-range 195.134.211.0-195.134.219.255 -j DROP
+-A INPUT -m iprange --src-range 195.134.221.0-195.134.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.14.1.0-195.14.6.255 -j DROP
 -A INPUT -m iprange --src-range 195.14.8.0-195.14.9.255 -j DROP
 -A INPUT -m iprange --src-range 195.14.11.0-195.14.21.255 -j DROP
@@ -3535,8 +3630,7 @@
 -A INPUT -m iprange --src-range 195.38.0.0-195.38.18.255 -j DROP
 -A INPUT -m iprange --src-range 195.38.20.0-195.38.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.40.0.0-195.40.15.255 -j DROP
--A INPUT -m iprange --src-range 195.40.18.0-195.40.151.255 -j DROP
--A INPUT -m iprange --src-range 195.40.153.0-195.40.183.255 -j DROP
+-A INPUT -m iprange --src-range 195.40.18.0-195.40.183.255 -j DROP
 -A INPUT -m iprange --src-range 195.40.186.0-195.40.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.42.64.0-195.42.123.255 -j DROP
 -A INPUT -m iprange --src-range 195.42.126.0-195.42.143.255 -j DROP
@@ -3622,6 +3716,9 @@
 -A INPUT -m iprange --src-range 195.118.224.0-195.118.230.255 -j DROP
 -A INPUT -m iprange --src-range 195.118.232.0-195.118.236.255 -j DROP
 -A INPUT -m iprange --src-range 195.118.238.0-195.118.255.255 -j DROP
+-A INPUT -m iprange --src-range 195.123.0.0-195.123.6.255 -j DROP
+-A INPUT -m iprange --src-range 195.123.8.0-195.123.188.255 -j DROP
+-A INPUT -m iprange --src-range 195.123.190.0-195.123.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.128.0.0-195.128.131.255 -j DROP
 -A INPUT -m iprange --src-range 195.128.133.0-195.128.145.255 -j DROP
 -A INPUT -m iprange --src-range 195.128.148.0-195.128.148.255 -j DROP
@@ -3635,6 +3732,13 @@
 -A INPUT -m iprange --src-range 195.135.12.0-195.135.13.255 -j DROP
 -A INPUT -m iprange --src-range 195.135.48.0-195.135.63.255 -j DROP
 -A INPUT -m iprange --src-range 195.135.128.0-195.135.255.255 -j DROP
+-A INPUT -m iprange --src-range 195.137.0.0-195.137.180.255 -j DROP
+-A INPUT -m iprange --src-range 195.137.182.0-195.137.183.255 -j DROP
+-A INPUT -m iprange --src-range 195.137.185.0-195.137.185.255 -j DROP
+-A INPUT -m iprange --src-range 195.137.187.0-195.137.187.255 -j DROP
+-A INPUT -m iprange --src-range 195.137.189.0-195.137.191.255 -j DROP
+-A INPUT -m iprange --src-range 195.137.194.0-195.137.247.255 -j DROP
+-A INPUT -m iprange --src-range 195.137.250.0-195.137.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.138.0.0-195.138.55.255 -j DROP
 -A INPUT -m iprange --src-range 195.138.57.0-195.138.201.255 -j DROP
 -A INPUT -m iprange --src-range 195.138.203.0-195.138.203.255 -j DROP
@@ -3693,8 +3797,12 @@
 -A INPUT -m iprange --src-range 195.200.218.0-195.200.228.255 -j DROP
 -A INPUT -m iprange --src-range 195.200.230.0-195.200.234.255 -j DROP
 -A INPUT -m iprange --src-range 195.200.236.0-195.200.253.255 -j DROP
+-A INPUT -m iprange --src-range 195.202.32.0-195.202.112.255 -j DROP
+-A INPUT -m iprange --src-range 195.202.115.0-195.202.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.206.0.0-195.206.110.255 -j DROP
 -A INPUT -m iprange --src-range 195.206.112.0-195.206.255.255 -j DROP
+-A INPUT -m iprange --src-range 195.210.0.0-195.210.41.255 -j DROP
+-A INPUT -m iprange --src-range 195.210.44.0-195.210.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.214.0.0-195.214.223.255 -j DROP
 -A INPUT -m iprange --src-range 195.214.232.0-195.214.239.255 -j DROP
 -A INPUT -m iprange --src-range 195.214.248.0-195.214.255.255 -j DROP
@@ -3730,10 +3838,18 @@
 -A INPUT -m iprange --src-range 195.244.32.0-195.244.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.245.0.0-195.245.83.255 -j DROP
 -A INPUT -m iprange --src-range 195.245.85.0-195.245.255.255 -j DROP
+-A INPUT -m iprange --src-range 195.246.0.0-195.246.155.255 -j DROP
+-A INPUT -m iprange --src-range 195.246.157.0-195.246.157.255 -j DROP
+-A INPUT -m iprange --src-range 195.246.159.0-195.246.231.255 -j DROP
+-A INPUT -m iprange --src-range 195.246.234.0-195.246.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.248.32.0-195.248.249.255 -j DROP
 -A INPUT -m iprange --src-range 195.248.252.0-195.248.255.255 -j DROP
 -A INPUT -m iprange --src-range 195.250.0.0-195.250.39.255 -j DROP
 -A INPUT -m iprange --src-range 195.250.41.0-195.250.255.255 -j DROP
+-A INPUT -m iprange --src-range 195.254.0.0-195.254.129.255 -j DROP
+-A INPUT -m iprange --src-range 195.254.132.0-195.254.145.255 -j DROP
+-A INPUT -m iprange --src-range 195.254.148.0-195.254.157.255 -j DROP
+-A INPUT -m iprange --src-range 195.254.162.0-195.254.255.255 -j DROP
 -A INPUT -m iprange --src-range 198.0.0.0-198.50.255.255 -j DROP
 -A INPUT -m iprange --src-range 198.51.0.0-198.51.136.255 -j DROP
 -A INPUT -m iprange --src-range 198.51.140.0-198.51.255.255 -j DROP
@@ -4094,6 +4210,8 @@
 -A INPUT -m iprange --src-range 31.24.248.0-31.24.255.255 -j DROP
 -A INPUT -m iprange --src-range 31.29.0.0-31.29.95.255 -j DROP
 -A INPUT -m iprange --src-range 31.29.128.0-31.29.255.255 -j DROP
+-A INPUT -m iprange --src-range 31.3.0.0-31.3.135.255 -j DROP
+-A INPUT -m iprange --src-range 31.3.144.0-31.3.255.255 -j DROP
 -A INPUT -m iprange --src-range 31.42.0.0-31.42.115.255 -j DROP
 -A INPUT -m iprange --src-range 31.42.120.0-31.42.255.255 -j DROP
 -A INPUT -m iprange --src-range 31.43.0.0-31.43.165.255 -j DROP
@@ -4532,7 +4650,7 @@
 -A INPUT -m iprange --src-range 46.247.0.0-46.247.127.255 -j DROP
 -A INPUT -m iprange --src-range 46.247.136.0-46.247.140.255 -j DROP
 -A INPUT -m iprange --src-range 46.247.142.0-46.247.143.255 -j DROP
--A INPUT -m iprange --src-range 46.247.192.0-46.247.223.255 -j DROP
+-A INPUT -m iprange --src-range 46.247.160.0-46.247.223.255 -j DROP
 -A INPUT -m iprange --src-range 46.252.0.0-46.252.175.255 -j DROP
 -A INPUT -m iprange --src-range 46.252.185.0-46.252.185.255 -j DROP
 -A INPUT -m iprange --src-range 46.252.188.0-46.252.192.255 -j DROP
@@ -4655,16 +4773,22 @@
 -A INPUT -m iprange --src-range 5.63.32.0-5.63.255.255 -j DROP
 -A INPUT -m iprange --src-range 51.195.0.0-51.195.19.255 -j DROP
 -A INPUT -m iprange --src-range 51.89.12.0-51.89.79.255 -j DROP
--A INPUT -m iprange --src-range 57.128.158.0-57.128.191.255 -j DROP
--A INPUT -m iprange --src-range 57.129.0.0-57.129.176.255 -j DROP
+-A INPUT -m iprange --src-range 57.128.128.0-57.128.129.255 -j DROP
+-A INPUT -m iprange --src-range 57.128.131.0-57.128.148.255 -j DROP
+-A INPUT -m iprange --src-range 57.128.150.0-57.128.155.255 -j DROP
+-A INPUT -m iprange --src-range 57.128.158.0-57.128.255.255 -j DROP
+-A INPUT -m iprange --src-range 57.129.0.0-57.129.203.255 -j DROP
 -A INPUT -m iprange --src-range 57.131.0.0-57.131.43.255 -j DROP
 -A INPUT -m iprange --src-range 57.131.45.0-57.131.53.255 -j DROP
 -A INPUT -m iprange --src-range 57.131.128.0-57.131.164.255 -j DROP
 -A INPUT -m iprange --src-range 57.131.192.0-57.131.200.255 -j DROP
+-A INPUT -m iprange --src-range 57.144.0.0-57.144.253.255 -j DROP
+-A INPUT -m iprange --src-range 57.67.128.0-57.67.255.255 -j DROP
 -A INPUT -m iprange --src-range 62.100.0.0-62.100.127.255 -j DROP
 -A INPUT -m iprange --src-range 62.100.160.0-62.100.195.255 -j DROP
 -A INPUT -m iprange --src-range 62.100.200.0-62.100.207.255 -j DROP
 -A INPUT -m iprange --src-range 62.100.209.0-62.100.255.255 -j DROP
+-A INPUT -m iprange --src-range 62.102.0.0-62.102.223.255 -j DROP
 -A INPUT -m iprange --src-range 62.106.0.0-62.106.64.255 -j DROP
 -A INPUT -m iprange --src-range 62.106.66.0-62.106.72.255 -j DROP
 -A INPUT -m iprange --src-range 62.106.74.0-62.106.76.255 -j DROP
@@ -4678,6 +4802,35 @@
 -A INPUT -m iprange --src-range 62.182.40.0-62.182.43.255 -j DROP
 -A INPUT -m iprange --src-range 62.182.48.0-62.182.99.255 -j DROP
 -A INPUT -m iprange --src-range 62.182.102.0-62.182.255.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.0.0-62.184.3.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.5.0-62.184.43.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.46.0-62.184.47.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.57.0-62.184.57.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.64.0-62.184.95.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.101.0-62.184.101.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.110.0-62.184.164.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.166.0-62.184.172.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.174.0-62.184.177.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.180.0-62.184.251.255 -j DROP
+-A INPUT -m iprange --src-range 62.184.253.0-62.184.255.255 -j DROP
+-A INPUT -m iprange --src-range 62.185.0.0-62.185.95.255 -j DROP
+-A INPUT -m iprange --src-range 62.185.102.0-62.185.102.255 -j DROP
+-A INPUT -m iprange --src-range 62.185.112.0-62.185.130.255 -j DROP
+-A INPUT -m iprange --src-range 62.185.132.0-62.185.255.255 -j DROP
+-A INPUT -m iprange --src-range 62.186.0.0-62.186.1.255 -j DROP
+-A INPUT -m iprange --src-range 62.186.3.0-62.186.95.255 -j DROP
+-A INPUT -m iprange --src-range 62.186.97.0-62.186.97.255 -j DROP
+-A INPUT -m iprange --src-range 62.186.104.0-62.186.104.255 -j DROP
+-A INPUT -m iprange --src-range 62.186.108.0-62.186.108.255 -j DROP
+-A INPUT -m iprange --src-range 62.186.112.0-62.186.243.255 -j DROP
+-A INPUT -m iprange --src-range 62.186.248.0-62.186.255.255 -j DROP
+-A INPUT -m iprange --src-range 62.187.0.0-62.187.40.255 -j DROP
+-A INPUT -m iprange --src-range 62.187.42.0-62.187.71.255 -j DROP
+-A INPUT -m iprange --src-range 62.187.80.0-62.187.92.255 -j DROP
+-A INPUT -m iprange --src-range 62.187.100.0-62.187.103.255 -j DROP
+-A INPUT -m iprange --src-range 62.187.108.0-62.187.109.255 -j DROP
+-A INPUT -m iprange --src-range 62.187.111.0-62.187.127.255 -j DROP
+-A INPUT -m iprange --src-range 62.187.144.0-62.187.255.255 -j DROP
 -A INPUT -m iprange --src-range 62.192.0.0-62.192.139.255 -j DROP
 -A INPUT -m iprange --src-range 62.192.148.0-62.192.155.255 -j DROP
 -A INPUT -m iprange --src-range 62.192.160.0-62.192.255.255 -j DROP
@@ -4687,12 +4840,26 @@
 -A INPUT -m iprange --src-range 62.197.0.0-62.197.146.255 -j DROP
 -A INPUT -m iprange --src-range 62.197.148.0-62.197.150.255 -j DROP
 -A INPUT -m iprange --src-range 62.197.153.0-62.197.255.255 -j DROP
+-A INPUT -m iprange --src-range 62.200.0.0-62.200.24.255 -j DROP
+-A INPUT -m iprange --src-range 62.200.27.0-62.200.27.255 -j DROP
+-A INPUT -m iprange --src-range 62.200.29.0-62.200.29.255 -j DROP
+-A INPUT -m iprange --src-range 62.200.32.0-62.200.115.255 -j DROP
+-A INPUT -m iprange --src-range 62.200.117.0-62.200.169.255 -j DROP
+-A INPUT -m iprange --src-range 62.200.171.0-62.200.171.255 -j DROP
+-A INPUT -m iprange --src-range 62.200.173.0-62.200.187.255 -j DROP
+-A INPUT -m iprange --src-range 62.200.194.0-62.200.255.255 -j DROP
 -A INPUT -m iprange --src-range 62.201.0.0-62.201.127.255 -j DROP
 -A INPUT -m iprange --src-range 62.201.160.0-62.201.255.255 -j DROP
 -A INPUT -m iprange --src-range 62.204.0.0-62.204.61.255 -j DROP
 -A INPUT -m iprange --src-range 62.204.63.0-62.204.255.255 -j DROP
 -A INPUT -m iprange --src-range 62.212.0.0-62.212.95.255 -j DROP
 -A INPUT -m iprange --src-range 62.212.128.0-62.212.255.255 -j DROP
+-A INPUT -m iprange --src-range 62.213.0.0-62.213.159.255 -j DROP
+-A INPUT -m iprange --src-range 62.213.192.0-62.213.255.255 -j DROP
+-A INPUT -m iprange --src-range 62.217.1.0-62.217.1.255 -j DROP
+-A INPUT -m iprange --src-range 62.217.18.0-62.217.18.255 -j DROP
+-A INPUT -m iprange --src-range 62.217.20.0-62.217.20.255 -j DROP
+-A INPUT -m iprange --src-range 62.217.32.0-62.217.255.255 -j DROP
 -A INPUT -m iprange --src-range 62.233.0.0-62.233.51.255 -j DROP
 -A INPUT -m iprange --src-range 62.233.53.0-62.233.255.255 -j DROP
 -A INPUT -m iprange --src-range 62.240.0.0-62.240.223.255 -j DROP
@@ -4753,8 +4920,7 @@
 -A INPUT -m iprange --src-range 67.0.0.0-67.101.255.255 -j DROP
 -A INPUT -m iprange --src-range 67.102.0.0-67.102.29.255 -j DROP
 -A INPUT -m iprange --src-range 67.102.32.0-67.102.169.255 -j DROP
--A INPUT -m iprange --src-range 67.102.172.0-67.102.255.255 -j DROP
--A INPUT -m iprange --src-range 67.103.55.0-67.255.255.255 -j DROP
+-A INPUT -m iprange --src-range 67.102.172.0-67.255.255.255 -j DROP
 -A INPUT -m iprange --src-range 77.104.64.0-77.104.255.255 -j DROP
 -A INPUT -m iprange --src-range 77.105.0.0-77.105.165.255 -j DROP
 -A INPUT -m iprange --src-range 77.105.167.0-77.105.255.255 -j DROP
@@ -4790,10 +4956,8 @@
 -A INPUT -m iprange --src-range 77.74.0.0-77.74.207.255 -j DROP
 -A INPUT -m iprange --src-range 77.74.216.0-77.74.239.255 -j DROP
 -A INPUT -m iprange --src-range 77.74.248.0-77.74.255.255 -j DROP
--A INPUT -m iprange --src-range 77.75.72.0-77.75.192.255 -j DROP
--A INPUT -m iprange --src-range 77.75.72.0-77.75.192.255 -j DROP
--A INPUT -m iprange --src-range 77.75.194.0-77.75.227.255 -j DROP
--A INPUT -m iprange --src-range 77.75.229.0-77.75.255.255 -j DROP
+-A INPUT -m iprange --src-range 77.75.0.0-77.75.63.255 -j DROP
+-A INPUT -m iprange --src-range 77.75.72.0-77.75.255.255 -j DROP
 -A INPUT -m iprange --src-range 77.81.0.0-77.81.48.255 -j DROP
 -A INPUT -m iprange --src-range 77.81.50.0-77.81.255.255 -j DROP
 -A INPUT -m iprange --src-range 77.83.0.0-77.83.207.255 -j DROP
@@ -5050,6 +5214,9 @@
 -A INPUT -m iprange --src-range 83.169.128.0-83.169.255.255 -j DROP
 -A INPUT -m iprange --src-range 83.171.0.0-83.171.207.255 -j DROP
 -A INPUT -m iprange --src-range 83.171.212.0-83.171.255.255 -j DROP
+-A INPUT -m iprange --src-range 83.175.0.0-83.175.166.255 -j DROP
+-A INPUT -m iprange --src-range 83.175.168.0-83.175.172.255 -j DROP
+-A INPUT -m iprange --src-range 83.175.174.0-83.175.255.255 -j DROP
 -A INPUT -m iprange --src-range 83.229.0.0-83.229.18.255 -j DROP
 -A INPUT -m iprange --src-range 83.229.20.0-83.229.255.255 -j DROP
 -A INPUT -m iprange --src-range 83.243.0.0-83.243.123.255 -j DROP
@@ -5740,6 +5907,7 @@
 -A INPUT -m iprange --src-range 95.143.80.0-95.143.95.255 -j DROP
 -A INPUT -m iprange --src-range 95.143.97.0-95.143.101.255 -j DROP
 -A INPUT -m iprange --src-range 95.143.103.0-95.143.255.255 -j DROP
+-A INPUT -m iprange --src-range 95.157.0.0-95.157.127.255 -j DROP
 -A INPUT -m iprange --src-range 95.168.32.0-95.168.255.255 -j DROP
 -A INPUT -m iprange --src-range 95.170.12.0-95.170.255.255 -j DROP
 -A INPUT -m iprange --src-range 95.171.0.0-95.171.127.255 -j DROP
@@ -6335,6 +6503,7 @@
 -A INPUT -s 176.175.245.194/32 -j DROP
 -A INPUT -s 176.176.246.83/32 -j DROP
 -A INPUT -s 176.178.63.0/32 -j DROP
+-A INPUT -s 176.30.0.0/16 -j DROP
 #-A INPUT -s 176.178.89.0/32 -j DROP
 -A INPUT -s 177.0.0.0/8 -j DROP
 -A INPUT -s 178.0.0.0/12 -j DROP
@@ -6557,6 +6726,7 @@
 -A INPUT -s 192.10.0.0/15 -j DROP
 -A INPUT -s 192.101.0.0/16 -j DROP
 -A INPUT -s 192.102.0.0/16 -j DROP
+-A INPUT -s 192.105.0.0/16 -j DROP
 -A INPUT -s 192.110.0.0/15 -j DROP
 -A INPUT -s 192.112.0.0/15 -j DROP
 -A INPUT -s 192.114.0.0/15 -j DROP
@@ -6673,7 +6843,7 @@
 -A INPUT -s 192.66.0.0/15 -j DROP
 -A INPUT -s 192.68.0.0/16 -j DROP
 -A INPUT -s 192.71.0.0/16 -j DROP
--A INPUT -s 192.73.53.0/24 -j DROP
+-A INPUT -s 192.72.0.0/15 -j DROP
 -A INPUT -s 192.74.0.0/15 -j DROP
 -A INPUT -s 192.76.0.0/15 -j DROP
 -A INPUT -s 192.78.0.0/15 -j DROP
@@ -6682,12 +6852,12 @@
 -A INPUT -s 192.82.0.0/16 -j DROP
 -A INPUT -s 192.84.0.0/15 -j DROP
 -A INPUT -s 192.87.0.0/16 -j DROP
--A INPUT -s 192.88.125.0/24 -j DROP
 -A INPUT -s 192.89.0.0/16 -j DROP
 -A INPUT -s 192.90.0.0/15 -j DROP
 #CEA
 #-A INPUT -s 192.93.124.0/24 -j DROP
 #Tor FR
+-A INPUT -s 192.92.0.0/16 -j DROP
 -A INPUT -s 192.95.0.0/16 -j DROP
 -A INPUT -s 192.96.255.0/24 -j DROP
 -A INPUT -s 192.97.0.0/16 -j DROP
@@ -6756,6 +6926,7 @@
 -A INPUT -s 193.244.0.0/15 -j DROP
 -A INPUT -s 193.248.201.68/32 -j DROP
 -A INPUT -s 193.248.59.47/32 -j DROP
+-A INPUT -s 193.248.88.74/32 -j DROP
 -A INPUT -s 193.250.50.162/32 -j DROP
 -A INPUT -s 193.252.16.0/23 -j DROP
 -A INPUT -s 193.252.172.201/32 -j DROP
@@ -6807,8 +6978,10 @@
 -A INPUT -s 194.118.0.0/16 -j DROP
 -A INPUT -s 194.12.0.0/16 -j DROP
 -A INPUT -s 194.120.0.0/15 -j DROP
--A INPUT -s 194.123.0.0/16 -j DROP
+-A INPUT -s 194.122.0.0/15 -j DROP
+-A INPUT -s 194.125.0.0/16 -j DROP
 -A INPUT -s 194.128.0.0/14 -j DROP
+-A INPUT -s 194.132.0.0/15 -j DROP
 -A INPUT -s 194.134.0.0/15 -j DROP
 -A INPUT -s 194.136.0.0/15 -j DROP
 -A INPUT -s 194.138.0.0/15 -j DROP
@@ -6820,11 +6993,13 @@
 -A INPUT -s 194.152.0.0/16 -j DROP
 -A INPUT -s 194.154.0.0/15 -j DROP
 -A INPUT -s 194.157.0.0/16 -j DROP
+-A INPUT -s 194.159.0.0/16 -j DROP
 -A INPUT -s 194.16.0.0/14 -j DROP
 -A INPUT -s 194.160.0.0/16 -j DROP
--A INPUT -s 194.163.0.0/16 -j DROP
+-A INPUT -s 194.162.0.0/15 -j DROP
 -A INPUT -s 194.166.0.0/16 -j DROP
 -A INPUT -s 194.167.15.238/32 -j DROP
+-A INPUT -s 194.168.0.0/16 -j DROP
 -A INPUT -s 194.170.0.0/15 -j DROP
 -A INPUT -s 194.172.0.0/14 -j DROP
 -A INPUT -s 194.176.0.0/16 -j DROP
@@ -6838,11 +7013,11 @@
 -A INPUT -s 194.192.0.0/15 -j DROP
 -A INPUT -s 194.194.0.0/15 -j DROP
 -A INPUT -s 194.197.0.0/16 -j DROP
--A INPUT -s 194.199.7.22/32 -j DROP
+-A INPUT -s 194.198.0.0/16 -j DROP
+#-A INPUT -s 194.199.7.22/32 -j DROP
 -A INPUT -s 194.20.0.0/15 -j DROP
 -A INPUT -s 194.200.0.0/14 -j DROP
 -A INPUT -s 194.204.0.0/15 -j DROP
--A INPUT -s 194.205.0.0/16 -j DROP
 -A INPUT -s 194.207.0.0/16 -j DROP
 -A INPUT -s 194.208.0.0/15 -j DROP
 -A INPUT -s 194.210.0.0/15 -j DROP
@@ -6859,8 +7034,7 @@
 -A INPUT -s 194.230.0.0/15 -j DROP
 -A INPUT -s 194.232.0.0/15 -j DROP
 -A INPUT -s 194.236.0.0/15 -j DROP
--A INPUT -s 194.238.0.0/16 -j DROP
--A INPUT -s 194.239.0.0/16 -j DROP
+-A INPUT -s 194.238.0.0/15 -j DROP
 -A INPUT -s 194.240.0.0/15 -j DROP
 -A INPUT -s 194.243.0.0/16 -j DROP
 -A INPUT -s 194.244.0.0/15 -j DROP
@@ -6872,9 +7046,10 @@
 -A INPUT -s 194.27.0.0/16 -j DROP
 -A INPUT -s 194.28.0.0/16 -j DROP
 -A INPUT -s 194.35.0.0/16 -j DROP
+-A INPUT -s 194.40.0.0/16 -j DROP
 -A INPUT -s 194.43.0.0/16 -j DROP
 -A INPUT -s 194.44.0.0/16 -j DROP
--A INPUT -s 194.47.0.0/16 -j DROP
+-A INPUT -s 194.46.0.0/15 -j DROP
 -A INPUT -s 194.48.0.0/15 -j DROP
 #Linkt+
 -A INPUT -s 194.58.0.0/15 -j DROP
@@ -6882,6 +7057,7 @@
 -A INPUT -s 194.66.0.0/15 -j DROP
 -A INPUT -s 194.70.0.0/15 -j DROP
 -A INPUT -s 194.72.0.0/14 -j DROP
+-A INPUT -s 194.77.0.0/16 -j DROP
 -A INPUT -s 194.78.0.0/16 -j DROP
 -A INPUT -s 194.80.0.0/14 -j DROP
 -A INPUT -s 194.84.0.0/15 -j DROP
@@ -6932,6 +7108,7 @@
 -A INPUT -s 195.167.0.0/17 -j DROP
 -A INPUT -s 195.168.0.0/15 -j DROP
 -A INPUT -s 195.170.172.0/24 -j DROP
+-A INPUT -s 195.171.0.0/16 -j DROP
 -A INPUT -s 195.172.0.0/15 -j DROP
 -A INPUT -s 195.174.0.0/15 -j DROP
 -A INPUT -s 195.176.0.0/16 -j DROP
@@ -6957,7 +7134,7 @@
 #Milkywan+
 -A INPUT -s 195.208.0.0/15 -j DROP
 -A INPUT -s 195.211.0.0/16 -j DROP
--A INPUT -s 195.213.0.0/16 -j DROP
+-A INPUT -s 195.212.0.0/15 -j DROP
 -A INPUT -s 195.215.0.0/16 -j DROP
 -A INPUT -s 195.216.142.60/32 -j DROP
 -A INPUT -s 195.217.0.0/16 -j DROP
@@ -6969,14 +7146,12 @@
 -A INPUT -s 195.227.0.0/16 -j DROP
 -A INPUT -s 195.228.0.0/15 -j DROP
 -A INPUT -s 195.230.0.0/15 -j DROP
--A INPUT -s 195.233.0.0/16 -j DROP
+-A INPUT -s 195.232.0.0/15 -j DROP
 -A INPUT -s 195.235.0.0/16 -j DROP
 -A INPUT -s 195.236.0.0/15 -j DROP
 -A INPUT -s 195.239.0.0/16 -j DROP
 -A INPUT -s 195.240.0.0/15 -j DROP
 -A INPUT -s 195.243.0.0/16 -j DROP
-#Jellyfish
--A INPUT -s 195.246.112.0/24 -j DROP
 -A INPUT -s 195.247.0.0/16 -j DROP
 -A INPUT -s 195.249.0.0/16 -j DROP
 #Oleane
@@ -7013,15 +7188,21 @@
 -A INPUT -s 195.9.0.0/16 -j DROP
 -A INPUT -s 195.91.0.0/16 -j DROP
 -A INPUT -s 195.92.0.0/15 -j DROP
+-A INPUT -s 195.94.0.0/16 -j DROP
+-A INPUT -s 195.97.0.0/16 -j DROP
+-A INPUT -s 195.99.0.0/16 -j DROP
 -A INPUT -s 196.0.0.0/7 -j DROP
 -A INPUT -s 199.0.0.0/14 -j DROP
 -A INPUT -s 199.10.0.0/15 -j DROP
 -A INPUT -s 199.100.0.0/15 -j DROP
 -A INPUT -s 199.102.0.0/16 -j DROP
+-A INPUT -s 199.115.0.0/16 -j DROP
 -A INPUT -s 199.116.0.0/15 -j DROP
 -A INPUT -s 199.118.0.0/16 -j DROP
 -A INPUT -s 199.12.0.0/15 -j DROP
 -A INPUT -s 199.120.0.0/15 -j DROP
+-A INPUT -s 199.122.0.0/15 -j DROP
+-A INPUT -s 199.124.0.0/15 -j DROP
 -A INPUT -s 199.126.0.0/15 -j DROP
 -A INPUT -s 199.128.0.0/11 -j DROP
 -A INPUT -s 199.14.0.0/15 -j DROP
@@ -7528,6 +7709,7 @@
 -A INPUT -s 31.194.0.0/15 -j DROP
 -A INPUT -s 31.196.0.0/15 -j DROP
 -A INPUT -s 31.198.0.0/15 -j DROP
+-A INPUT -s 31.2.0.0/16 -j DROP
 -A INPUT -s 31.20.0.0/15 -j DROP
 -A INPUT -s 31.200.0.0/15 -j DROP
 -A INPUT -s 31.202.0.0/15 -j DROP
@@ -7548,11 +7730,15 @@
 -A INPUT -s 31.30.0.0/15 -j DROP
 -A INPUT -s 31.36.190.191/32 -j DROP
 -A INPUT -s 31.37.129.108/32 -j DROP
+-A INPUT -s 31.4.0.0/15 -j DROP
 -A INPUT -s 31.40.0.0/15 -j DROP
 -A INPUT -s 31.45.0.0/16 -j DROP
 -A INPUT -s 31.46.0.0/15 -j DROP
 -A INPUT -s 31.48.0.0/13 -j DROP
+-A INPUT -s 31.60.0.0/15 -j DROP
+-A INPUT -s 31.62.0.0/15 -j DROP
 -A INPUT -s 31.64.0.0/12 -j DROP
+-A INPUT -s 31.8.0.0/15 -j DROP
 -A INPUT -s 31.80.0.0/15 -j DROP
 -A INPUT -s 31.82.0.0/15 -j DROP
 -A INPUT -s 31.84.0.0/15 -j DROP
@@ -7600,8 +7786,9 @@
 -A INPUT -s 37.164.0.0/16 -j DROP
 -A INPUT -s 37.165.10.192/32 -j DROP
 -A INPUT -s 37.167.116.247/32 -j DROP
--A INPUT -s 37.173.0.0/16 -j DROP
+#-A INPUT -s 37.173.0.0/16 -j DROP
 -A INPUT -s 37.176.0.0/13 -j DROP
+-A INPUT -s 37.184.0.0/15 -j DROP
 #Tor FR OVH +
 -A INPUT -s 37.186.0.0/15 -j DROP
 -A INPUT -s 37.189.0.0/16 -j DROP
@@ -7903,7 +8090,7 @@
 -A INPUT -s 46.120.0.0/15 -j DROP
 -A INPUT -s 46.122.0.0/16 -j DROP
 -A INPUT -s 46.124.0.0/15 -j DROP
--A INPUT -s 46.126.0.0/16 -j DROP
+-A INPUT -s 46.126.0.0/15 -j DROP
 -A INPUT -s 46.128.0.0/15 -j DROP
 -A INPUT -s 46.130.0.0/15 -j DROP
 -A INPUT -s 46.132.0.0/15 -j DROP
@@ -8251,10 +8438,6 @@
 -A INPUT -s 57.102.0.0/15 -j DROP
 -A INPUT -s 57.104.0.0/13 -j DROP
 -A INPUT -s 57.112.0.0/12 -j DROP
-#Tor FR OVH+
--A INPUT -s 57.128.0.0/16 -j DROP
-#Tor FR OVH
--A INPUT -s 57.129.0.0/17 -j DROP
 #OVH
 -A INPUT -s 57.130.0.0/16 -j DROP
 -A INPUT -s 57.132.0.0/16 -j DROP
@@ -8302,12 +8485,12 @@
 -A INPUT -s 62.10.0.0/15 -j DROP
 -A INPUT -s 62.101.0.0/16 -j DROP
 -A INPUT -s 62.103.0.0/16 -j DROP
--A INPUT -s 62.104.0.0/16 -j DROP
+-A INPUT -s 62.104.0.0/15 -j DROP
 -A INPUT -s 62.107.0.0/16 -j DROP
 -A INPUT -s 62.108.0.0/15 -j DROP
--A INPUT -s 62.110.0.0/16 -j DROP
+-A INPUT -s 62.110.0.0/15 -j DROP
 -A INPUT -s 62.112.0.0/15 -j DROP
--A INPUT -s 62.114.0.0/16 -j DROP
+-A INPUT -s 62.114.0.0/15 -j DROP
 -A INPUT -s 62.116.0.0/15 -j DROP
 -A INPUT -s 62.118.0.0/15 -j DROP
 -A INPUT -s 62.120.0.0/15 -j DROP
@@ -8322,7 +8505,7 @@
 -A INPUT -s 62.14.0.0/15 -j DROP
 -A INPUT -s 62.140.0.0/15 -j DROP
 -A INPUT -s 62.142.0.0/15 -j DROP
--A INPUT -s 62.144.0.0/16 -j DROP
+-A INPUT -s 62.144.0.0/15 -j DROP
 -A INPUT -s 62.146.0.0/16 -j DROP
 -A INPUT -s 62.148.0.0/15 -j DROP
 -A INPUT -s 62.150.0.0/15 -j DROP
@@ -8356,8 +8539,7 @@
 -A INPUT -s 62.208.0.0/15 -j DROP
 -A INPUT -s 62.210.0.0/15 -j DROP
 -A INPUT -s 62.214.0.0/15 -j DROP
--A INPUT -s 62.216.0.0/15 -j DROP
--A INPUT -s 62.217.128.0/17 -j DROP
+-A INPUT -s 62.216.0.0/16 -j DROP
 -A INPUT -s 62.218.0.0/15 -j DROP
 -A INPUT -s 62.220.0.0/15 -j DROP
 -A INPUT -s 62.22.0.0/15 -j DROP
@@ -8370,6 +8552,7 @@
 -A INPUT -s 62.236.0.0/15 -j DROP
 -A INPUT -s 62.238.0.0/15 -j DROP
 -A INPUT -s 62.242.0.0/15 -j DROP
+-A INPUT -s 62.245.0.0/16 -j DROP
 -A INPUT -s 62.246.0.0/15 -j DROP
 -A INPUT -s 62.248.0.0/15 -j DROP
 -A INPUT -s 62.250.0.0/15 -j DROP
@@ -8556,6 +8739,7 @@
 -A INPUT -s 78.94.0.0/15 -j DROP
 -A INPUT -s 78.96.0.0/15 -j DROP
 -A INPUT -s 78.98.0.0/15 -j DROP
+-A INPUT -s 79.137.65.42/32 -j DROP
 -A INPUT -s 8.0.0.0/7 -j DROP
 -A INPUT -s 80.0.0.0/13 -j DROP
 -A INPUT -s 80.100.0.0/15 -j DROP
@@ -8734,6 +8918,7 @@
 -A INPUT -s 81.6.0.0/15 -j DROP
 -A INPUT -s 81.60.0.0/15 -j DROP
 -A INPUT -s 81.62.0.0/15 -j DROP
+-A INPUT -s 81.64.105.111/32 -j DROP -m comment --comment "Aspiration de sites"
 -A INPUT -s 81.65.134.31/32 -j DROP
 -A INPUT -s 81.65.134.54/32 -j DROP
 -A INPUT -s 81.65.148.97/32 -j DROP
@@ -8855,6 +9040,7 @@
 -A INPUT -s 82.65.93.138/32 -j DROP
 -A INPUT -s 82.66.136.125/32 -j DROP
 -A INPUT -s 82.66.138.252/32 -j DROP
+-A INPUT -s 82.66.143.46/32 -j DROP
 -A INPUT -s 82.66.158.8/32 -j DROP
 -A INPUT -s 82.66.198.1/32 -j DROP
 -A INPUT -s 82.66.82.222/32 -j DROP
@@ -9342,6 +9528,7 @@
 -A INPUT -s 89.20.0.0/16 -j DROP
 -A INPUT -s 89.200.0.0/15 -j DROP
 -A INPUT -s 89.202.128.0/17 -j DROP
+-A INPUT -s 89.203.0.0/16 -j DROP
 -A INPUT -s 89.204.0.0/15 -j DROP
 -A INPUT -s 89.208.0.0/15 -j DROP
 -A INPUT -s 89.210.0.0/15 -j DROP
@@ -9354,7 +9541,6 @@
 -A INPUT -s 89.222.0.0/15 -j DROP
 -A INPUT -s 89.228.0.0/14 -j DROP
 -A INPUT -s 89.232.0.0/15 -j DROP
--A INPUT -s 89.234.0.0/17 -j DROP
 #Tor FR OVH+Tetaneutral
 -A INPUT -s 89.234.0.0/17 -j DROP
 #Illyse
@@ -9401,6 +9587,7 @@
 -A INPUT -s 89.92.200.92/32 -j DROP
 -A INPUT -s 89.92.244.64/32 -j DROP
 -A INPUT -s 89.93.150.98/32 -j DROP
+-A INPUT -s 89.93.4.76/32 -j DROP
 -A INPUT -s 89.96.0.0/15 -j DROP
 -A INPUT -s 89.98.0.0/15 -j DROP
 #-A INPUT -s 90.0.0.0/9 -j DROP
@@ -9495,6 +9682,7 @@
 -A INPUT -s 91.245.0.0/16 -j DROP
 -A INPUT -s 91.246.0.0/16 -j DROP
 -A INPUT -s 91.248.0.0/15 -j DROP
+-A INPUT -s 91.251.0.0/16 -j DROP
 -A INPUT -s 91.252.0.0/14 -j DROP
 -A INPUT -s 91.64.0.0/14 -j DROP
 -A INPUT -s 91.68.0.0/14 -j DROP
@@ -9763,6 +9951,7 @@
 -A INPUT -s 95.166.0.0/15 -j DROP
 -A INPUT -s 95.169.0.0/16 -j DROP
 -A INPUT -s 95.170.31.0/24 -j DROP
+-A INPUT -s 95.172.0.0/16 -j DROP
 -A INPUT -s 95.176.128.0/17 -j DROP
 -A INPUT -s 95.177.0.0/16 -j DROP
 -A INPUT -s 95.179.0.0/16 -j DROP
@@ -9841,17 +10030,3 @@
 -A INPUT -s 95.98.0.0/15 -j DROP
 -A INPUT -s 96.0.0.0/7 -j DROP
 -A INPUT -s 98.0.0.0/7 -j DROP
-
-#Google
-
--A OUTPUT -d 8.8.8.8 -j DROP
--A OUTPUT -d 8.8.4.4 -j DROP
-
-#Cloudflare
-
--A OUTPUT -d 1.1.1.1 -j DROP
--A OUTPUT -d 1.0.0.1 -j DROP
-
-#Google Playstore+Synchronization
--A OUTPUT -p tcp -m state --state NEW -m tcp --dport 5222 -j DROP
--A OUTPUT -p tcp -m state --state NEW -m tcp --dport 5228 -j DROP
