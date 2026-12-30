@@ -1,41 +1,10 @@
-*filter
-:INPUT DROP [0:0]
-:FORWARD DROP [0:0]
-:OUTPUT ACCEPT [0:0]
-
-#NEW sans SYN
--A INPUT -p tcp ! --syn -m state --state NEW -j DROP
-#Bloquer les paquets qui contiennent simultanément ACK+RST+SYN+FIN
--A INPUT -p tcp --tcp-flags ALL ACK,RST,SYN,FIN -j DROP
-# Les paquets TCP ne peuvent pas comprendre SYN et FIN
--A INPUT -p tcp --tcp-flags SYN,FIN SYN,FIN -j DROP
-#Il s'agit de paquets mal formés
--A INPUT -p tcp --tcp-flags SYN,RST SYN,RST -j DROP
-#Incoming fragments
-#-A INPUT -f -j DROP
-#NULL Scan Packets
--A INPUT -p tcp --tcp-flags ALL NONE -j DROP
-#XMAS Scan Packets
--A INPUT -p tcp --tcp-flags ALL ALL -j DROP
-#FIN scan Packets
--A INPUT -p tcp --tcp-flags ALL FIN -j DROP
-#Invalid Packets /Paquets atypiques
-#-A INPUT -m conntrack --cstate INVALID -j DROP
--A INPUT -m state --state INVALID -j DROP
--A OUTPUT -m state --state INVALID -j DROP
--A FORWARD -m state --state INVALID -j DROP
-
-#UDP Flood
-#-A INPUT -p udp -m limit --limit 50/s
-
-#Bloquer Ping
--A INPUT -p ipv6-icmp --icmpv6-type echo-request -j DROP
-
--A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
-
 #TikTokSpider
 -A INPUT -p tcp -m multiport --dports 80,443 -s 2404:9dc0:cd01::/48 -j ACCEPT
 -A INPUT -p tcp -m multiport --dports 80,443 -s 2404:9dc0:cd07::/48 -j ACCEPT
+
+#Ibou
+-A INPUT -p tcp -m multiport --dports 80,443 -s 2a0e:6240:e000::/44 -j ACCEPT
+
 
 #FacebookExternalHit
 -A INPUT -s 2a03:2880:f806::/48 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j DROP
@@ -43,9 +12,38 @@
 -A INPUT -s 2a03:2880::/29 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 
 #Blogspot+Googlebot+Gstatic
-#-A INPUT -s 2001:4860::/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+#-A INPUT -s 2001:4860:7::/48 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "Proxy Google"
+-A INPUT -s 2001:4860:7:20f::/64 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 2001:4860:7:60f::/64 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 2001:4860:7:140f::/64 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 2001:4860:7:150f::/64 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 2001:4860:7:160f::/64 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 2001:4860:7:170f::/64 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 2404:6800::/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 2404:f340::/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
+-A INPUT -s 2001:4860:4840:400::/128 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4847:400::/128 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4845:400::/128 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4844:400::/128 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4843:400::/128 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4842:400::/128 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4841:400::/128 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4846:400::/128 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+
+#SafeBrowsing
+-A INPUT -s 2001:4860:4801:2008::/64 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4801:200c::/63 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4801:2010::/60 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4801:2020::/60 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4801:2030::/60 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4801:2060::/60 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4801:2070::/60 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -s 2001:4860:4801:2090::/61 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -m iprange --src-range 2001:4860:4801:2040::-2001:4860:4801:204e:ffff:ffff:ffff:ffff -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -m iprange --src-range 2001:4860:4801:2050::-2001:4860:4801:2056:ffff:ffff:ffff:ffff -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -m iprange --src-range 2001:4860:4801:2080::-2001:4860:4801:2088:ffff:ffff:ffff:ffff -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -m iprange --src-range 2001:4860:4801:20a0::-2001:4860:4801:20a6:ffff:ffff:ffff:ffff -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
+-A INPUT -m iprange --src-range 2001:4860:4801:20b0::-2001:4860:4801:20b6:ffff:ffff:ffff:ffff -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT -m comment --comment "SafeBrowsing"
 
 #Attaques
 #-A INPUT -s 2600:1900::/28 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
@@ -111,6 +109,7 @@
 #-A INPUT -s 2a01:4f9::/32 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 
 #Internet Archive
+#-A INPUT -s 2001:67c:241C::/48 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 -A INPUT -s 2620:0:9c0::/48 -p tcp -m state --state NEW -m tcp -m multiport --dports 80,443 -j ACCEPT
 
 #Tor FR
@@ -181,6 +180,7 @@
 -A INPUT -s 2001:1388::/31 -j DROP
 -A INPUT -s 2001:1458::/31 -j DROP
 -A INPUT -s 2001:1470::/32 -j DROP
+-A INPUT -s 2001:1530::/32 -j DROP
 -A INPUT -s 2001:15e8::/29 -j DROP
 -A INPUT -s 2001:1600::/29 -j DROP
 -A INPUT -s 2001:1610::/29 -j DROP
@@ -208,6 +208,7 @@
 -A INPUT -s 2001:1b70::/29 -j DROP
 #Octopuce
 -A INPUT -s 2001:1b78::/32 -j DROP
+-A INPUT -s 2001:1b80::/29 -j DROP
 -A INPUT -s 2001:1bb0::/32 -j DROP
 -A INPUT -s 2001:1c00::/23 -j DROP
 -A INPUT -s 2001:2000::/28 -j DROP
@@ -239,6 +240,7 @@
 -A INPUT -s 2001:4858::/32 -j DROP
 -A INPUT -s 2001:4860::/32 -j DROP
 -A INPUT -s 2001:4898::/31 -j DROP
+-A INPUT -s 2001:48f8::/32 -j DROP
 -A INPUT -s 2001:4958::/32 -j DROP
 -A INPUT -s 2001:4978::/32 -j DROP
 -A INPUT -s 2001:49e8::/32 -j DROP
@@ -429,6 +431,7 @@
 -A INPUT -s 2a00:1128::/32 -j DROP
 -A INPUT -s 2a00:1168::/29 -j DROP
 -A INPUT -s 2a00:11c0::/32 -j DROP
+-A INPUT -s 2a00:1210::/32 -j DROP
 -A INPUT -s 2a00:1248::/32 -j DROP
 -A INPUT -s 2a00:1358::/29 -j DROP
 -A INPUT -s 2a00:1370::/32 -j DROP
@@ -457,6 +460,7 @@
 -A INPUT -s 2a00:1b88::/32 -j DROP
 -A INPUT -s 2a00:1bb8::/32 -j DROP
 -A INPUT -s 2a00:1bd0::/29 -j DROP
+-A INPUT -s 2a00:1c48::/31 -j DROP
 -A INPUT -s 2a00:1ca8::/29 -j DROP
 -A INPUT -s 2a00:1c98::/32 -j DROP
 -A INPUT -s 2a00:1d30::/29 -j DROP
@@ -491,12 +495,14 @@
 -A INPUT -s 2a00:7c80::/32 -j DROP
 -A INPUT -s 2a00:800::/25 -j DROP
 -A INPUT -s 2a00:82e0::/32 -j DROP
+-A INPUT -s 2a00:8740::/32 -j DROP
 -A INPUT -s 2a00:8a60::/29 -j DROP
 -A INPUT -s 2a00:8c40::/32 -j DROP
 #Tor FR Octopuce
 -A INPUT -s 2a00:99a0::/33 -j DROP
 -A INPUT -s 2a00:9fe0::/29 -j DROP
 -A INPUT -s 2a00:a040::/29 -j DROP
+-A INPUT -s 2a00:a520::/29 -j DROP
 -A INPUT -s 2a00:afe0:0::/48 -j DROP
 -A INPUT -s 2a00:b6e0:1::/48 -j DROP
 -A INPUT -s 2a00:b700::/29 -j DROP
@@ -557,11 +563,13 @@
 -A INPUT -s 2a01:4ce0::/32 -j DROP
 -A INPUT -s 2a01:4f8::/29 -j DROP
 -A INPUT -s 2a01:5000::/29 -j DROP
+-A INPUT -s 2a01:5240::/29 -j DROP
 -A INPUT -s 2a01:540::/32 -j DROP
 -A INPUT -s 2a01:560::/29 -j DROP
 -A INPUT -s 2a01:598::/29 -j DROP
 -A INPUT -s 2a01:5d0::/32 -j DROP
 -A INPUT -s 2a01:5a8::/32 -j DROP
+-A INPUT -s 2a01:5ec0::/29 -j DROP
 -A INPUT -s 2a01:5f0::/29 -j DROP
 -A INPUT -s 2a01:6340::/29 -j DROP
 -A INPUT -s 2a01:6500::/29 -j DROP
@@ -642,10 +650,7 @@
 #François
 -A INPUT -s 2a01:e0a:e2a:82d0::/64 -j DROP
 -A INPUT -s 2a01:e0a:e7e:c080::/64 -j DROP
--A INPUT -s 2a01:e11:2000::/36 -j DROP
--A INPUT -s 2a01:e11:5410:2430::/64 -j DROP
-#Tor FR Scaleway
--A INPUT -s 2a01:e11:7000::/36 -j DROP
+-A INPUT -s 2a01:e11::/32 -j DROP
 -A INPUT -s 2a01:e280::/29 -j DROP
 -A INPUT -s 2a01:e34:ec06:87d0::/64 -j DROP
 -A INPUT -s 2a01:e34:ec48:b095::/64 -j DROP
@@ -668,6 +673,7 @@
 -A INPUT -s 2a02:1800::/24 -j DROP
 -A INPUT -s 2a02:2068::/29 -j DROP
 -A INPUT -s 2a02:20a8::/29 -j DROP
+-A INPUT -s 2a02:20b0::/29 -j DROP
 -A INPUT -s 2a02:2148::/29 -j DROP
 -A INPUT -s 2a02:2168::/29 -j DROP
 -A INPUT -s 2a02:21b0::/29 -j DROP
@@ -793,6 +799,7 @@
 -A INPUT -s 2a03:7500::/29 -j DROP
 #Tor FR
 -A INPUT -s 2a03:75c0::/32 -j DROP
+-A INPUT -s 2a03:7840::/29 -j DROP
 #Tor LU
 -A INPUT -s 2a03:90c0::/32 -j DROP
 -A INPUT -s 2a03:9380::/29 -j DROP
@@ -803,6 +810,7 @@
 -A INPUT -s 2a03:b780::/32 -j DROP
 -A INPUT -s 2a03:bd80::/29 -j DROP
 -A INPUT -s 2a03:bf80::/32 -j DROP
+-A INPUT -s 2a03:c100::/29 -j DROP
 -A INPUT -s 2a03:c3c0::/29 -j DROP
 -A INPUT -s 2a03:cfc0::/32 -j DROP
 -A INPUT -s 2a03:d000::/29 -j DROP
@@ -814,6 +822,7 @@
 -A INPUT -s 2a03:ed00::/32 -j DROP
 -A INPUT -s 2a03:ee40::/32 -j DROP
 -A INPUT -s 2a03:eec0::/32 -j DROP
+-A INPUT -s 2a03:f000::/29 -j DROP
 #Tor AT+
 -A INPUT -s 2a03:f80::/29 -j DROP
 -A INPUT -s 2a03:f480::/32 -j DROP
@@ -827,6 +836,7 @@
 -A INPUT -s 2a04:2e00::/29 -j DROP
 -A INPUT -s 2a04:3540::/29 -j DROP
 -A INPUT -s 2a04:3740:2:0:185:26:107::/112 -j DROP
+-A INPUT -s 2a04:3b00::/29 -j DROP
 -A INPUT -s 2a04:4540::/29 -j DROP
 -A INPUT -s 2a04:4a40::/29 -j DROP
 -A INPUT -s 2a04:4e40::/29 -j DROP
@@ -885,12 +895,14 @@
 -A INPUT -s 2a05:d000::/25 -j DROP
 -A INPUT -s 2a05:da80::/29 -j DROP
 -A INPUT -s 2a05:dfc0::/29 -j DROP
+-A INPUT -s 2a05:e2c0::/29 -j DROP
 -A INPUT -s 2a05:f480::/29 -j DROP
 -A INPUT -s 2a05:f6c0::/29 -j DROP
 -A INPUT -s 2a06:1280::/29 -j DROP
 -A INPUT -s 2a06:1700::/29 -j DROP
 -A INPUT -s 2a06:18c0::/29 -j DROP
 -A INPUT -s 2a06:2c87:fe00::/48 -j DROP
+-A INPUT -s 2a06:2840::/29 -j DROP
 -A INPUT -s 2a06:3040::/29 -j DROP
 -A INPUT -s 2a06:41c0::/29 -j DROP
 #Scan de ports
@@ -910,6 +922,7 @@
 -A INPUT -s 2a06:a140::/29 -j DROP
 -A INPUT -s 2a06:a880::/29 -j DROP
 -A INPUT -s 2a06:be80::/29 -j DROP
+-A INPUT -s 2a06:c400::/29 -j DROP
 -A INPUT -s 2a06:c700::/29 -j DROP
 -A INPUT -s 2a06:cac0::/29 -j DROP
 -A INPUT -s 2a06:cd40::/29 -j DROP
@@ -929,11 +942,13 @@
 -A INPUT -s 2a07:52c0::/29 -j DROP
 -A INPUT -s 2a07:54c0::/29 -j DROP
 -A INPUT -s 2a07:5dc0::/29 -j DROP
+-A INPUT -s 2a07:6c40::/29 -j DROP
 -A INPUT -s 2a07:6cc0::/29 -j DROP
 -A INPUT -s 2a07:6d80::/29 -j DROP
 -A INPUT -s 2a07:7340::/29 -j DROP
 -A INPUT -s 2a07:7880::/29 -j DROP
 -A INPUT -s 2a07:7e00::/29 -j DROP
+-A INPUT -s 2a07:7e80::/29 -j DROP
 -A INPUT -s 2a07:85c0::/29 -j DROP
 -A INPUT -s 2a07:9c80::/29 -j DROP
 -A INPUT -s 2a07:a340::/29 -j DROP
@@ -941,6 +956,7 @@
 -A INPUT -s 2a07:a900::/29 -j DROP
 #Serverd
 -A INPUT -s 2a07:abc0::/29 -j DROP
+-A INPUT -s 2a07:b400::/29 -j DROP
 -A INPUT -s 2a07:b940::/29 -j DROP
 -A INPUT -s 2a07:bdc0::/29 -j DROP
 -A INPUT -s 2a07:d880::/29 -j DROP
@@ -948,6 +964,7 @@
 -A INPUT -s 2a07:e00::/29 -j DROP
 -A INPUT -s 2a07:e040::/29 -j DROP
 -A INPUT -s 2a07:e340::/29 -j DROP
+-A INPUT -s 2a07:e400::/29 -j DROP
 -A INPUT -s 2a07:efc0::/32 -j DROP
 -A INPUT -s 2a07:f2c0::/29 -j DROP
 -A INPUT -s 2a07:fe00::/29 -j DROP
@@ -975,6 +992,7 @@
 -A INPUT -s 2a09:8280::/29 -j DROP
 -A INPUT -s 2a09:a380::/29 -j DROP
 -A INPUT -s 2a09:bac0::/29 -j DROP
+-A INPUT -s 2a09:bc40::/29 -j DROP
 -A INPUT -s 2a09:da80::/29 -j DROP
 -A INPUT -s 2a09:f040::/29 -j DROP
 #Tor AT
@@ -1016,8 +1034,10 @@
 -A INPUT -s 2a0b:8bc0::/29 -j DROP
 -A INPUT -s 2a0b:9380:425:2::/64 -j DROP
 -A INPUT -s 2a0b:ac00::/29 -j DROP
+-A INPUT -s 2a0b:ae00::/29 -j DROP
 #Serverd
 -A INPUT -s 2a0b:b140::/29 -j DROP
+-A INPUT -s 2a0b:c1c0::/29 -j DROP
 #Tor FR MilkyWan
 -A INPUT -s 2a0b:cbc0::/32 -j DROP
 -A INPUT -s 2a0b:f4c0::/29 -j DROP
@@ -1050,6 +1070,7 @@
 #-A INPUT -s 2a0c:b640::/29 -j DROP
 #Internet Wireless System SARL
 -A INPUT -s 2a0c:cb00::/32 -j DROP
+-A INPUT -s 2a0c:d240::/29 -j DROP
 -A INPUT -s 2a0c:d600::/29 -j DROP
 -A INPUT -s 2a0c:d8c0::/29 -j DROP
 #Tor FR
@@ -1120,6 +1141,7 @@
 -A INPUT -s 2a0e:d780::/29 -j DROP
 -A INPUT -s 2a0e:dc0::/29 -j DROP
 -A INPUT -s 2a0e:df80::/29 -j DROP
+-A INPUT -s 2a0e:e000::/29 -j DROP
 -A INPUT -s 2a0e:e400::/29 -j DROP
 #Tor FR Milkywan
 -A INPUT -s 2a0e:e700::/29 -j DROP
@@ -1168,6 +1190,7 @@
 -A INPUT -s 2a10:17c0::/29 -j DROP
 #Tor EE
 -A INPUT -s 2a10:1fc0::/29 -j DROP
+-A INPUT -s 2a10:3240::/29 -j DROP
 -A INPUT -s 2a10:3780::/29 -j DROP
 -A INPUT -s 2a10:3c0::/29 -j DROP
 -A INPUT -s 2a10:42c0::/29 -j DROP
@@ -1187,6 +1210,7 @@
 #Tor FR
 -A INPUT -s 2a10:8a40::/29 -j DROP
 -A INPUT -s 2a10:9000::/29 -j DROP
+-A INPUT -s 2a10:91c0::/29 -j DROP
 -A INPUT -s 2a10:a000::/29 -j DROP
 #grenode
 -A INPUT -s 2a10:a080::/29 -j DROP
@@ -1206,15 +1230,19 @@
 -A INPUT -s 2a11:3::/32 -j DROP
 -A INPUT -s 2a11:3b40::/29 -j DROP
 -A INPUT -s 2a11:3b80::/29 -j DROP
+-A INPUT -s 2a11:4440::/29 -j DROP
 -A INPUT -s 2a11:4c00::/29 -j DROP
 -A INPUT -s 2a11:53c0::/29 -j DROP
 -A INPUT -s 2a11:6100::/29 -j DROP
+-A INPUT -s 2a11:69c0::/29 -j DROP
+-A INPUT -s 2a11:6c0::/29 -j DROP
 -A INPUT -s 2a11:7240::/29 -j DROP
 -A INPUT -s 2a11:7440::/29 -j DROP
 -A INPUT -s 2a11:7e07::/32 -j DROP
 -A INPUT -s 2a11:840::/32 -j DROP
 -A INPUT -s 2a11:9600::/29 -j DROP
 -A INPUT -s 2a11:c40::/29 -j DROP
+-A INPUT -s 2a11:cc80::/29 -j DROP
 -A INPUT -s 2a11:dcc0::/29 -j DROP
 -A INPUT -s 2a11:e340::/29 -j DROP
 -A INPUT -s 2a11:e980::/29 -j DROP
@@ -1231,6 +1259,7 @@
 -A INPUT -s 2a14:47c0::/32 -j DROP
 -A INPUT -s 2a14:640::/29 -j DROP
 -A INPUT -s 2a14:6700::/29 -j DROP
+-A INPUT -s 2a14:6780::/29 -j DROP
 -A INPUT -s 2a14:6e40::/32 -j DROP
 -A INPUT -s 2a14:7580::/29 -j DROP
 -A INPUT -s 2a14:7c0::/29 -j DROP
@@ -1245,24 +1274,3 @@
 #Onyphe
 -A INPUT -s 2a14:f100::/29 -j DROP
 -A INPUT -s 2c00::/12 -j DROP
-
-#ubermetrics 
-#-A INPUT -s 2a01:4f8:c17:b70c::1 -j DROP
-#-A INPUT -s 2a01:4f8:c2c:4ca1::1 -j DROP
-
-#MegaIndex
-#-A INPUT -s 2a01:4f8:162:30af::2 -j DROP
-
-#Houngbo
-#-A INPUT -s 2a01:4f8:1c00::/40 -j DROP
-
-#Google
--A OUTPUT -d 2001:4860:4860::8888 -j DROP
--A OUTPUT -d 2001:4860:4860::8844 -j DROP
-
-#CloudFlare
-#-A OUTPUT -d 2606:4700:4700::1111 -j DROP
-#-A OUTPUT -d 2606:4700:4700::1001 -j DROP
-
-#Google Android + Synchronization
--A OUTPUT -p tcp -m state --state NEW -m tcp -m multiport --dports 5222,5228 -j DROP
